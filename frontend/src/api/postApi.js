@@ -1,8 +1,8 @@
 // src/api/postApi.js
 import axios from 'axios';
 
-// IMPORTANT: Ensure this URL matches your backend Express server
-const API_URL = 'http://localhost:5000/api/posts'; 
+// Use environment variable for API URL
+const API_URL = process.env.REACT_APP_API_URL;
 
 export const fetchPosts = async () => {
     try {
