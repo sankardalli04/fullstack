@@ -7,12 +7,20 @@ const cors = require('cors');
 const app = express();
 
 // Define allowed origins for enhanced security
-// IMPORTANT: Add your deployed frontend URL here when available!
-const allowedOrigins = [
+// Read allowed origins from an environment variable (comma-separated) if provided,
+// otherwise fall back to a sensible default list.
+const defaultAllowed = [
     'http://localhost:3000',
-    // ✅ FIXED: The URL must be a string enclosed in quotes
-    'https://fullstack-2-ho88.onrender.com' 
+    'https://fullstack-2-ho88.onrender.com',
+    // include the Vercel frontend domain used for production
+    //'https://fullstack-22imhsj0a-dalli-sankars-projects.vercel.app'
 ];
+
+const allowedOrigins = process.env.ALLOWED_ORIGINS
+    ? process.env.ALLOWED_ORIGINS.split(',').map(s => s.trim()).filter(Boolean)
+    : defaultAllowed;
+
+console.log('CORS allowed origins:', allowedOrigins);
 
 // Connect Database
 connectDB();
